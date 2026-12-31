@@ -12,7 +12,7 @@ async function gemini(prompt){
   try{
    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
-    body:JSON.stringify({systemInstruction:{parts:[{text:rules}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:3000}}),signal:AbortSignal.timeout(45000)
+    body:JSON.stringify({systemInstruction:{`${rules}\n\n${COACHING_SYSTEM_PROMPT}`},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:3000}}),signal:AbortSignal.timeout(45000)
    });
    if(!r.ok){let code='unknown';try{const d=await r.json();code=d?.error?.status||'unknown'}catch{}console.error('Gemini status:',r.status,'code:',code);if([429,500,502,503,504].includes(r.status)&&attempt===0){await pause(1200);continue}throw Object.assign(new Error('Gemini request failed'),{status:r.status});}
    const d=await r.json();const text=(d.candidates||[]).flatMap(c=>c.content?.parts||[]).map(p=>p.text||'').join('\n').trim();if(!text)throw new Error('Gemini returned no text');return text;
@@ -24,7 +24,7 @@ async function groq(prompt){
  if(!process.env.GROQ_API_KEY)throw new Error('Groq not configured');
  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
   method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${process.env.GROQ_API_KEY}`},
-  body:JSON.stringify({model:process.env.GROQ_MODEL||'openai/gpt-oss-20b',messages:[{role:'system',content:rules},{role:'user',content:prompt}],max_completion_tokens:3000}),signal:AbortSignal.timeout(45000)
+  body:JSON.stringify({model:process.env.GROQ_MODEL||'openai/gpt-oss-20b',messages:[{role:'system',content:`${rules}\n\n${COACHING_SYSTEM_PROMPT}`},{role:'user',content:prompt}],max_completion_tokens:3000}),signal:AbortSignal.timeout(45000)
  });
  if(!r.ok){console.error('Groq status:',r.status);throw new Error('Groq request failed')}
  const d=await r.json();const text=d.choices?.[0]?.message?.content?.trim();if(!text)throw new Error('Groq returned no text');return text;
