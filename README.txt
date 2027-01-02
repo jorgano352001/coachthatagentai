@@ -1,28 +1,13 @@
-CoachThatAgentAI Professional Interface Upgrade
+CoachThatAgentAI preservation-first revision kit
 
-This is a NEW standalone draft based on your described features, not a patch against your latest GitHub code. Back up your working repository before replacing files.
+This kit contains the complete build prompt and coaching writing rules. It deliberately does NOT overwrite server.js or index.html because the latest original MyPerformance files are not available in this session. Blindly replacing them risks deleting embedded questions and features again.
 
-FILES TO UPLOAD:
-- server.js -> repository root
-- package.json -> repository root (compare with your existing dependencies first)
-- public/index.html -> public/index.html
+1. Back up your current GitHub repository.
+2. Give your website-building AI the MASTER_WEBSITE_BUILD_PROMPT.txt plus your CURRENT GitHub server.js, public/index.html, package.json and supporting files.
+3. Require an inventory of all existing MyPerformance questions before any code is modified.
+4. Have it produce updated files, a diff, and test results, then review before deployment.
+5. Keep API keys only in Render environment variables. Do not upload confidential employee or customer data.
 
-RENDER:
-Build command: npm install
-Start command: npm start
-Environment: GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_MODEL (keep keys private).
+COACHING_WRITING_RULES.txt is a smaller standalone prompt for the existing Gemini/Groq system instructions.
 
-WHAT CHANGED:
-- Professional navy/blue responsive design, separate page-style navigation
-- Overview, Continue/Stop/Start, Suggestions, Coaching Report
-- Coaching Suggestions & Notes fields retained
-- Natural writing rules, one main behavior, concise SMART paragraph
-- Proposed coachee commitment and realistic spiels
-- Gemini retry with Groq fallback, /health endpoint
-
-LIMITATIONS:
-- This replacement does NOT include Supabase login, permanent saved coaching records, or any previous custom features not shown in this package.
-- The AI report is editable plain text; it does not render rich Markdown headings.
-- No API calls or Render deployment were tested. JavaScript syntax was checked.
-- Never use sensitive employee or customer data until approved authentication and privacy controls exist.
-- Do not publish API keys in GitHub.
+No production deployment or API integration test has been performed.

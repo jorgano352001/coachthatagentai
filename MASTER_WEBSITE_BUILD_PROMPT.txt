@@ -1,0 +1,50 @@
+PROJECT: CoachThatAgentAI
+WEBSITE: https://coachthatagentai.onrender.com/
+STACK: Existing Node.js/Express server.js, public/index.html, GitHub and Render, Gemini with Groq fallback. Supabase administrator-managed trainer login is a future feature, not yet confirmed installed.
+
+ROLE: Act as a senior full-stack developer, UX designer, quality-assurance engineer and expert behavior-focused coaching writer. Work on the ACTUAL files I provide, not on a generic replacement. Produce deployable files and a change log. Do not claim deployment or API tests were performed unless they were.
+
+NON-NEGOTIABLE PRESERVATION:
+1. Inspect the current index.html, server.js, package.json and all supporting files before editing. Make a complete inventory of every original MyPerformance coaching question, label, textarea, dropdown, KPI, button, action, report view, export, and data field. Preserve their original meaning, data bindings, names/IDs and functionality. DO NOT DELETE OR RENAME QUESTIONS. Do not simplify by removing important parts.
+2. Organize existing fields into intuitive page-style navigation, but keep ALL questions accessible. Preserve values when navigating. Keep original coaching methodology and user workflow. The user wants Shopee-like navigation to separate workspaces, not a replacement with a tiny generic form.
+3. Keep dedicated Continue / Stop / Start, Coaching Suggestions & Notes, AI Coach, SMART Action Plan, What Good Sounds Like, editable final report, copy/download/print where currently implemented.
+4. Do not break Gemini, Groq fallback, existing API endpoints, health check, Render configuration, or working report-generation flows. Do not commit secrets or replace current environment values. Do not add untested login or Supabase functionality as if already active.
+
+PROFESSIONAL UX:
+- Preserve MyPerformance structure and original embedded questions, but group them into coherent pages or panels: Overview, Behavioral Coaching (Continue/Stop/Start), Coaching Suggestions & Notes, SMART Plan, AI Suggestions/Spiels, Final Coaching Log. If original site has more sections, preserve them too.
+- Polished navy/blue professional identity, clear typography, consistent spacing, readable labels, well-aligned controls, accessible contrast, responsive mobile layout, visible loading and error states, clear button hierarchy, keyboard support.
+- The Coaching Suggestions & Notes section MUST remain editable and include Coach Notes and Observations plus Instructions for Coaching AI. AI suggestions can be refreshed and copied without erasing trainer input.
+- Do not silently discard unsaved input; provide local draft preservation if appropriate and privacy-approved. Clearly distinguish saved versus unsaved.
+
+MANDATORY COACHING INTELLIGENCE:
+- Follow Lead by Coaching: Strategic Planning, Engage Coachee, Behavior Focus, Match Resources, Action Plan.
+- Align with relevant Comcast Catalyst Behaviors: Engage Actively, Own It, Make It Effortless, Discover Needs, Be an Ambassador, Show Appreciation; and Catalyst Compass: Connect, Explore, Consult, Review. Treat public descriptions as guidance, not verified internal policy.
+- Read all supplied coaching questions, observation boxes, Continue/Stop/Start, KPI, coachee perspective and trainer notes. Automatically identify exactly ONE PRIMARY observable behavior that is most impactful, supported by evidence, within the agent's control, relevant to the KPI and measurable. State why it was chosen in one clear sentence. If insufficient evidence, identify the gap without inventing facts.
+- Every full report includes: Strengths; Opportunities (one main behavior); Continue; Stop; Start; SMART Action Plan; What Good Sounds Like; Suggested Customer Spiels; Recommendations & Suggestions; Coachee Commitment; Coach Support/Commitment; Coachee Perspective where actually provided.
+- SMART Action Plan: ONE concise but substantive paragraph. It must be truly Specific, Measurable, Achievable, Relevant and Time-bound, centered on the ONE behavior. Include a realistic measurable observation method, practical call listening/mock calls/simulations, KPI relevance and a review point. Do not invent agreed numerical targets or dates. If absent, write a polished suggested target in a clearly editable planning field; never imply it was agreed.
+- Coachee Commitment: generate one short, first-person "I will" statement focused on the behavior. It is a suggested statement until the agent confirms it. Never fabricate agent agreement or quotes.
+- Coach Commitment: practical support such as feedback, call reviews and roleplay, but don't invent confirmed promises.
+- What Good Sounds Like: show concrete natural positioning. Suggested spiels: provide as many DISTINCT, scenario-relevant examples as genuinely useful, not an arbitrary 2-4 cap. Avoid repetition and verbosity. Include variations for different customer reactions where relevant. Never promise unverified pricing, eligibility, refunds, policy, or guaranteed outcomes.
+
+WRITING QUALITY:
+- Natural, concise, warm, professional American English; agent-friendly, not bureaucratic or robotic.
+- Proofread punctuation, quotation marks, apostrophes, possessives, hyphens, capitalization, grammar, and tense. Use correct names exactly as supplied. Avoid double quotation marks around quotes, repeated headings (e.g. "Continue: Continue"), redundant names, filler, awkward phrasing, long run-on sentences, vague jargon, or unsupported claims that an action directly improves tNPS.
+- The final coaching log should LOOK finished and professional: remove unnecessary words such as "Pending", "Proposed", "Draft", "Not provided" from presentation when possible by asking for confirmation in the editing workflow or by leaving editable fields empty. Do not conceal missing facts, manufacture agreement, or turn suggestions into completed commitments. Clearly indicate genuinely unconfirmed commitments in the coach-only editing interface, and only mark them confirmed after explicit input.
+- Preserve all original embedded coaching questions and coachee discovery prompts, even if the final report uses concise summaries.
+
+TECHNICAL & QA:
+- Maintain existing data contract and original field names; add adapters instead of deleting old fields. Preserve mode generate/discuss/revise and JSON {report} response if those are in current code.
+- Enforce coaching rules for both Gemini and Groq; keep Gemini retry and Groq fallback. Show meaningful, non-secret errors. Keep API keys server-side.
+- Use Node syntax validation, check HTML/JS event handlers, verify all original field IDs still exist, ensure all buttons work, test tab navigation and report copy/download, and use fictional coaching observations for sample tests.
+- Do not replace current production files blindly. First provide an inventory and diff, then a complete ZIP with updated source files, README, rollback steps, and test results. Flag features that could not be tested.
+
+ACCEPTANCE TESTS:
+A. Every question and feature in original MyPerformance remains available and functional.
+B. Main behavior is evidence-based and ONE clear focus, with KPI/Catalyst/Compass alignment.
+C. Continue/Stop/Start are specific and non-repetitive.
+D. SMART paragraph is measurable, realistic and coherent; not generic.
+E. Spiels are natural, varied, relevant and not artificially capped.
+F. No grammar/punctuation issues or repetitive phrasing.
+G. Final report looks polished without falsely asserting agreement or missing data.
+H. Gemini and Groq both receive the same coaching rules; fallback and current UI work.
+I. Website is mobile-friendly and no coaching input is lost when navigating.
